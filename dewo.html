@@ -1,25 +1,44 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mahjong Ways</title>
 <style>
-.tile{font-size:15px;line-height:1.1;flex-direction:column}
-.dot{font-size:22px}.bam{color:#16a34a;font-size:20px;letter-spacing:2px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;height:100vh;overflow:hidden;background:radial-gradient(circle at 50% 15%,#3a2c00,#111 55%,#000)}
+#ways{text-align:center;color:#facc15;font-weight:bold;letter-spacing:3px;padding:8px}
+#multi{background:linear-gradient(90deg,#111,#854d0e,#111);display:flex;justify-content:space-around;font-size:34px;font-weight:900;font-style:italic;color:#713f12}
+#multi .on{color:#fde047;text-shadow:2px 2px #000}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:6px}
+.tile{background:linear-gradient(#fff,#e7e5e4);border-radius:12px;height:15.5vh;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 -6px #d6d3d1,0 0 8px #facc1566;line-height:1.05}
+.gold{background:linear-gradient(#fde047,#facc15)}.win{outline:4px solid #22ff88}
+.dot{font-size:23px}.bam{color:#16a34a;font-size:21px;letter-spacing:2px}
 .frame{border:4px solid #4338ca;border-radius:6px;width:55%;height:75%}
-</style>
+#bar{background:#000;color:#facc15;border:1px solid #854d0e;text-align:center;font-weight:bold;font-style:italic;padding:9px;margin:4px;border-radius:8px}
+#info{display:flex;gap:8px;padding:6px}#info div{flex:1;background:#1c1917;border:1px solid #854d0e;color:#fbbf24;border-radius:25px;text-align:center;padding:11px;font-weight:bold}
+#ctrl{display:flex;justify-content:space-around;align-items:center}
+button{width:58px;height:58px;border-radius:50%;border:1px solid #854d0e;background:#1c1917;color:#fff;font-size:28px}
+#spin{width:96px;height:96px;background:radial-gradient(circle at 35% 30%,#fde047,#b45309 70%);border:5px solid #facc15;color:#111;font-size:52px}
+</style></head><body>
+<div id="ways">◎ 2000 WAYS ◎</div>
+<div id="multi"><span class="on">x1</span><span>x2</span><span>x3</span><span>x5</span></div>
+<div id="grid"></div><div id="bar">MAHJONG WAYS</div>
+<div id="info"><div id="saldo">99,995.80</div><div style="flex:.5;color:#fff">PG</div><div id="bet">4.20</div></div>
+<div id="ctrl"><button>⚡</button><button onclick="ubah(-1)">−</button><button id="spin" onclick="spin()">↻</button><button onclick="ubah(1)">+</button><button>▶</button></div>
 <script>
 let ikon=[
-'<span style="color:#1d4ed8;font-size:28px">八</span><span style="color:#dc2626;font-size:28px">萬</span>',
+'<span style="color:#1d4ed8;font-size:27px">八</span><span style="color:#dc2626;font-size:27px">萬</span>',
 '<span style="color:#dc2626;font-size:52px">中</span>',
 '<span class="dot" style="color:#4338ca">⊕</span><span class="dot" style="color:#16a34a">⊕</span>',
-'<span class="dot"><i style="color:#16a34a">⊕</i>　</span><span class="dot">　<i style="color:#dc2626">⊕</i></span><span class="dot"><i style="color:#4338ca">⊕</i>　</span>',
+'<span class="dot" style="color:#16a34a">⊕</span><span class="dot" style="color:#dc2626">⊕</span><span class="dot" style="color:#4338ca">⊕</span>',
 '<span class="bam">𝄜</span><span class="bam">𝄜</span>',
 '<span class="bam">𝄜 𝄜</span><span class="bam" style="color:#dc2626">𝄜</span><span class="bam">𝄜 𝄜</span>',
-'<span class="frame"></span>'
-];
-buat=function(){
-let g=document.getElementById('grid');g.innerHTML='';
-for(let i=0;i<25;i++){
-let d=document.createElement('div');
-d.className='tile'+(Math.random()<.14?' gold':'');
-d.innerHTML=ikon[Math.floor(Math.random()*ikon.length)];
-g.appendChild(d);
-}};
+'<span class="frame"></span>'];
+let saldo=99995.8,bet=4.2,mi=0,g=document.getElementById('grid');
+function buat(){g.innerHTML='';for(let i=0;i<25;i++){let d=document.createElement('div');d.className='tile'+(Math.random()<.14?' gold':'');d.innerHTML=ikon[Math.floor(Math.random()*7)];g.appendChild(d)}}
+function ubah(x){bet=Math.max(.6,bet+x*.6);document.getElementById('bet').innerText=bet.toFixed(2)}
+function tampil(){document.getElementById('saldo').innerText=saldo.toLocaleString('en-US',{minimumFractionDigits:2})}
+function spin(){saldo-=bet;mi=0;tampil();let n=0,iv=setInterval(()=>{buat();if(++n>9){clearInterval(iv);cek()}},65)}
+function cek(){let t=[...g.children],h={};t.forEach(e=>h[e.innerHTML]=(h[e.innerHTML]||0)+1);
+let m=Object.keys(h).filter(k=>h[k]>=6);
+if(m.length){let hadiah=bet*[1,2,3,5][mi]*10;saldo+=hadiah;t.forEach(e=>{if(m.includes(e.innerHTML))e.classList.add('win')});
+document.getElementById('bar').innerText='WIN '+hadiah.toFixed(2);if(mi<3)mi++;setTimeout(buat,1000)}
+else document.getElementById('bar').innerText='MAHJONG WAYS';
+document.querySelectorAll('#multi span').forEach((e,i)=>e.className=i==mi?'on':'');tampil()}
 buat();
-</script>
+</script></body></html>
