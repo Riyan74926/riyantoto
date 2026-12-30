@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahjong Ways Demo</title>
+<style>
+body{margin:0;background:linear-gradient(#d92b2b,#7a0d0d);font-family:Arial;color:#fff;text-align:center}
+h2{color:#ffd700;text-shadow:2px 2px #000;margin:10px}
+#multi{background:#0aa08a;font-size:28px;font-weight:bold;padding:6px}
+#multi span{margin:0 14px;opacity:.4}#multi .on{opacity:1;color:#ffe600}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px;max-width:430px;margin:auto}
+.tile{background:#fffdf5;color:#c00;border-radius:10px;height:72px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;box-shadow:0 4px #bbb}
+.gold{background:linear-gradient(#ffe45c,#ffb300)}
+.win{outline:4px solid #00ff88;transform:scale(1.06)}
+#info{display:flex;justify-content:space-around;background:#5c1a08;margin:8px;padding:12px;border-radius:30px;font-weight:bold}
+button{border:0;border-radius:50%;width:56px;height:56px;font-size:26px;background:#4a1c0a;color:#fff}
+#spin{width:92px;height:92px;background:radial-gradient(#35e0b0,#07856b);border:5px solid #ffd700;font-size:42px}
+#hasil{height:28px;font-weight:bold;color:#ffe600}
+</style></head><body>
+<h2>🀄 MAHJONG WAYS</h2>
+<div>◎ 2000 WAYS ◎</div>
+<div id="multi"><span class="on">x1</span><span>x2</span><span>x3</span><span>x5</span></div>
+<div id="grid"></div>
+<div id="hasil">Pencet SPIN bro</div>
+<div id="info"><span id="saldo">100.000</span><span>PG DEMO</span><span id="bet">400</span></div>
+<button onclick="ubah(-1)">−</button>
+<button id="spin" onclick="spin()">↻</button>
+<button onclick="ubah(1)">+</button>
+<script>
+let s=['中','發','八萬','筒','索','🀄','東','南'],saldo=100000,bet=400,mult=1,mi=0;
+let g=document.getElementById('grid');
+function buat(){g.innerHTML='';for(let i=0;i<25;i++){let d=document.createElement('div');d.className='tile'+(Math.random()<.15?' gold':'');d.innerText=s[Math.floor(Math.random()*s.length)];g.appendChild(d)}}
+function ubah(x){bet=Math.max(200,bet+x*200);document.getElementById('bet').innerText=bet}
+function spin(){
+if(saldo<bet){alert('Saldo habis');return}
+saldo-=bet;mi=0;mult=1;let n=0;
+let iv=setInterval(()=>{buat();if(++n>8){clearInterval(iv);cek()}},70);
+}
+function cek(){
+let t=[...g.children],hitung={};
+t.forEach(e=>hitung[e.innerText]=(hitung[e.innerText]||0)+1);
+let menang=Object.keys(hitung).filter(k=>hitung[k]>=6);
+if(menang.length){
+let hadiah=bet*mult*menang.length*2;saldo+=hadiah;
+t.forEach(e=>{if(menang.includes(e.innerText))e.classList.add('win')});
+document.getElementById('hasil').innerText='MENANG '+hadiah.toLocaleString('id-ID')+' x'+mult+' 🎉';
+if(mi<3){mi++;mult=[1,2,3,5][mi]}
+setTimeout(()=>{buat();cekLagi()},900);
+}else{document.getElementById('hasil').innerText='Belum menang bro'}
+document.querySelectorAll('#multi span').forEach((e,i)=>e.className=i==mi?'on':'');
+document.getElementById('saldo').innerText=saldo.toLocaleString('id-ID');
+}
+function cekLagi(){document.getElementById('hasil').innerText='Ubin jatuh, spin lagi bro'}
+buat();
+</script></body></html>
