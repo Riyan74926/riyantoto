@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gaple DewoSlot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#fff;height:100vh;overflow:hidden;background:radial-gradient(circle,#166534,#052e16 70%)}
+#atas{display:flex;justify-content:space-between;padding:12px;font-weight:900}
+#bot{display:flex;justify-content:space-around;text-align:center}
+.bot{background:#0008;border:2px solid #facc15;border-radius:14px;padding:8px 14px}
+#meja{margin:14px;min-height:180px;background:#0006;border:3px solid #92400e;border-radius:20px;padding:14px;text-align:center}
+#ujung{font-size:22px;font-weight:900;color:#fde047}
+#rantai{font-size:15px;line-height:2;word-break:break-all}
+#pesan{text-align:center;font-weight:900;color:#fde047;min-height:24px}
+#tangan{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:10px}
+.tile{width:52px;height:86px;background:linear-gradient(#fff,#d6d3d1);color:#111;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;font-size:24px;font-weight:900;box-shadow:0 4px #0008}
+.tile hr{width:80%;border:1px solid #111;margin:0}
+.bisa{outline:4px solid #22ff88}
+button{display:block;margin:6px auto;padding:13px 28px;border:0;border-radius:14px;background:linear-gradient(#f59e0b,#b45309);color:#fff;font-size:17px;font-weight:900}
+</style></head><body>
+<div id="atas"><span onclick="location.href='dewo.html'">⬅ Lobi</span><span>GAPLE</span><span>🪙 10,000</span></div>
+<div id="bot"></div>
+<div id="meja"><div id="ujung">Meja kosong, kamu jalan dulu</div><div id="rantai"></div></div>
+<div id="pesan"></div><div id="tangan"></div>
+<button id="lewat" onclick="lewat()" style="display:none">LEWAT / PASS</button>
+<script>
+let deck=[],pemain=[[],[],[],[]],kiri=null,kanan=null,rantai=[],giliran=0,lewatCount=0;
+for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)deck.push([a,b]);
+deck.sort(()=>Math.random()-.5);
+for(let i=0;i<28;i++)pemain[i%4].push(deck[i]);
+function gambar(){
+bot.innerHTML=[1,2,3].map(i=>'<div class="bot">🤖 Bot '+i+'<br>🁢 x '+pemain[i].length+'</div>').join('');
+ujung.innerText=kiri==null?'Meja kosong, kamu jalan dulu':'Ujung kiri: '+kiri+'   |   Ujung kanan: '+kanan;
+rantai.innerText=rantai.map(d=>'['+d[0]+'|'+d[1]+']').join(' ');
+tangan.innerHTML='';
+pemain[0].forEach((d,i)=>{let e=document.createElement('div');e.className='tile'+(cocok(d)?' bisa':'');
+e.innerHTML='<span>'+d[0]+'</span><hr><span>'+d[1]+'</span>';e.onclick=()=>main(i);tangan.appendChild(e)});
+lewatBtn();
+}
+function cocok(d){return kiri==null||d.includes(kiri)||d.includes(kanan)}
+function taruh(d,sisi){
+if(kiri==null){kiri=d[0];kanan=d[1];rantai.push(d);return}
+if(sisi=='kiri'){if(d[1]==kiri){rantai.unshift(d);kiri=d[0]}else{rantai.unshift([d[1],d[0]]);kiri=d[1]}}
+else{if(d[0]==kanan){rantai.push(d);kanan=d[1]}else{rantai.push([d[1],d[0]]);kanan=d[0]}}}
+function main(i){if(giliran!=0)return;let d=pemain[0][i];
+if(!cocok(d)){pesan.innerText='Kartu itu nggak cocok bro';return}
+let sisi='kanan';
+if(kiri!=null&&d.includes(kiri)&&d.includes(kanan)&&kiri!=kanan)sisi=confirm('Taruh di KIRI? Batal = KANAN')?'kiri':'kanan';
+else if(kiri!=null&&d.includes(kiri)&&!d.includes(kanan))sisi='kiri';
+pemain[0].splice(i,1);taruh(d,sisi);lewatCount=0;pesan.innerText='';
+if(cekMenang(0))return;giliran=1;gambar();setTimeout(botJalan,800)}
+function lewatBtn(){document.getElementById('lewat').style.display=(giliran==0&&kiri!=null&&!pemain[0].some(cocok))?'block':'none'}
+function lewat(){lewatCount++;if(cekBlok())return;giliran=1;gambar();setTimeout(botJalan,700)}
+function botJalan(){if(giliran==0)return;let i=giliran,idx=pemain[i].findIndex(cocok);
+if(idx<0){pesan.innerText='Bot '+i+' lewat';lewatCount++}
+else{let d=pemain[i].splice(idx,1)[0];taruh(d,d.includes(kiri)&&!d.includes(kanan)?'kiri':'kanan');pesan.innerText='Bot '+i+' jalan';lewatCount=0}
+gambar();if(cekMenang(i)||cekBlok())return;
+giliran=(giliran+1)%4;gambar();if(giliran!=0)setTimeout(botJalan,800);else pesan.innerText='Giliran kamu bro'}
+function cekMenang(i){if(pemain[i].length)return false;gambar();
+pesan.innerText=i==0?'🎉 KAMU MENANG! +10,000 chip':'Bot '+i+' menang';return true}
+function cekBlok(){if(lewatCount<4)return false;
+let skor=pemain.map(h=>h.flat().reduce((a,b)=>a+b,0)),m=skor.indexOf(Math.min(...skor));
+pesan.innerText='Meja terkunci! '+(m==0?'Kamu menang, sisa paling kecil 🎉':'Bot '+m+' menang');return true}
+gambar();
+</script></body></html>
