@@ -1,40 +1,63 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>DewoSlot</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#fff;min-height:100vh;background:radial-gradient(circle at 50% 0,#7c2d12,#1c0a00 55%,#000);padding-bottom:78px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#fff;min-height:100vh;background:radial-gradient(circle at 50% 0,#7c2d12,#1c0a00 55%,#000)}
+#auth{padding:40px 22px;text-align:center}
+#auth h1{font-size:52px;font-style:italic;margin:10px;color:#fde047;text-shadow:3px 3px #7f1d1d}
+input{width:100%;padding:16px;margin:8px 0;border-radius:14px;border:2px solid #facc15;background:#000a;color:#fff;font-size:17px}
+.tombol{width:100%;padding:16px;margin:8px 0;border:0;border-radius:14px;font-size:18px;font-weight:900;color:#fff}
+#btnDaftar{background:linear-gradient(#22c55e,#15803d)}#btnLogin{background:linear-gradient(#f59e0b,#b45309)}
+#err{color:#fca5a5;font-weight:bold;min-height:22px}
+#lobi{display:none;padding-bottom:78px}
 #atas{display:flex;align-items:center;gap:10px;padding:12px;background:#0009;border-bottom:2px solid #facc15}
 #ava{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde047,#b45309);display:flex;align-items:center;justify-content:center;font-size:32px;border:3px solid #facc15}
-#nama{font-weight:900;font-size:19px}#level{color:#fbbf24;font-size:13px}
 #chip{margin-left:auto;background:#000;border:2px solid #facc15;border-radius:25px;padding:9px 14px;color:#fde047;font-weight:900}
-#banner{margin:14px;padding:20px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#dc2626,#f59e0b,#facc15);box-shadow:0 0 28px #f59e0b88}
+#banner{margin:14px;padding:20px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#dc2626,#f59e0b,#facc15)}
 #banner h1{margin:0;font-size:38px;font-style:italic;text-shadow:3px 3px #7f1d1d}
-#banner p{margin:5px 0 0;font-weight:bold}
-#bonus{display:block;margin:0 14px;width:calc(100% - 28px);padding:14px;border:0;border-radius:16px;background:linear-gradient(#22c55e,#15803d);color:#fff;font-size:18px;font-weight:900;box-shadow:0 5px #14532d}
+#bonus{display:block;margin:0 14px;width:calc(100% - 28px);padding:14px;border:0;border-radius:16px;background:linear-gradient(#22c55e,#15803d);color:#fff;font-size:18px;font-weight:900}
 h2{margin:18px 14px 8px;color:#fde047}
 #game{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
-.card{border-radius:20px;padding:18px 10px;text-align:center;border:2px solid #facc1588;box-shadow:0 6px 14px #000}
-.card .ikon{font-size:56px}.card b{display:block;font-size:20px;margin-top:6px}.card span{font-size:13px;opacity:.9}
+.card{border-radius:20px;padding:18px 10px;text-align:center;border:2px solid #facc1588}
+.card .ikon{font-size:56px}.card b{display:block;font-size:20px;margin-top:6px}
 .g1{background:linear-gradient(160deg,#166534,#052e16)}.g2{background:linear-gradient(160deg,#7e22ce,#2e1065)}
 .g3{background:linear-gradient(160deg,#b91c1c,#450a0a)}.g4{background:linear-gradient(160deg,#0369a1,#082f49)}
 #pesan{text-align:center;color:#fde047;font-weight:bold;padding:14px}
 #nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000e;border-top:2px solid #facc15}
-#nav div{flex:1;text-align:center;padding:10px 0;font-size:13px}#nav .on{color:#fde047}
+#nav div{flex:1;text-align:center;padding:10px 0;font-size:13px}
 </style></head><body>
-<div id="atas"><div id="ava">😎</div><div><div id="nama">Dewo</div><div id="level">⭐ Level 1</div></div><div id="chip">🪙 <span id="saldo">100,000</span></div></div>
+<div id="auth"><div style="font-size:70px">🁢</div><h1>DewoSlot</h1>
+<input id="user" placeholder="Username"><input id="pass" type="password" placeholder="Password">
+<div id="err"></div>
+<button class="tombol" id="btnLogin" onclick="login()">LOGIN</button>
+<button class="tombol" id="btnDaftar" onclick="daftar()">DAFTAR AKUN BARU</button>
+<p style="opacity:.7">Chip virtual, bukan uang asli</p></div>
+
+<div id="lobi">
+<div id="atas"><div id="ava">😎</div><div><b id="nama" style="font-size:19px"></b><div style="color:#fbbf24;font-size:13px">⭐ Level 1</div></div><div id="chip">🪙 <span id="saldo"></span></div></div>
 <div id="banner"><h1>DewoSlot</h1><p>🎁 Bonus Login Setiap Hari 🎁</p></div>
 <button id="bonus" onclick="ambil()">🎁 AMBIL BONUS 50,000</button>
 <h2>🎮 PILIH GAME</h2>
 <div id="game">
-<div class="card g1" onclick="pilih('Gaple')"><div class="ikon">🁢</div><b>GAPLE</b><span>Mabar 4 Pemain</span></div>
-<div class="card g2" onclick="pilih('Domino QQ')"><div class="ikon">🁣</div><b>DOMINO QQ</b><span>Meja 6 Pemain</span></div>
-<div class="card g3" onclick="pilih('Texas Poker')"><div class="ikon">🂡</div><b>TEXAS POKER</b><span>Meja 9 Pemain</span></div>
-<div class="card g4" onclick="pilih('Gates of Olympus')"><div class="ikon">⚡</div><b>OLYMPUS</b><span>Slot Zeus</span></div>
+<div class="card g1" onclick="pilih('Gaple')"><div class="ikon">🁢</div><b>GAPLE</b>Mabar 4 Pemain</div>
+<div class="card g2" onclick="pilih('Domino QQ')"><div class="ikon">🁣</div><b>DOMINO QQ</b>Meja 6 Pemain</div>
+<div class="card g3" onclick="pilih('Texas Poker')"><div class="ikon">🂡</div><b>TEXAS POKER</b>Meja 9 Pemain</div>
+<div class="card g4" onclick="pilih('Olympus')"><div class="ikon">⚡</div><b>OLYMPUS</b>Slot Zeus</div>
+</div><div id="pesan">Pilih game buat mulai main</div>
+<div id="nav"><div>🏠<br>Lobi</div><div>🏆<br>Ranking</div><div>🎁<br>Hadiah</div><div onclick="logout()">🚪<br>Logout</div></div>
 </div>
-<div id="pesan">Pilih game buat mulai main</div>
-<div id="nav"><div class="on">🏠<br>Lobi</div><div>🏆<br>Ranking</div><div>🎁<br>Hadiah</div><div>👤<br>Profil</div></div>
 <script>
-let saldo=localStorage.dewo?+localStorage.dewo:100000;
-function tampil(){document.getElementById('saldo').innerText=saldo.toLocaleString();localStorage.dewo=saldo}
-function ambil(){saldo+=50000;tampil();document.getElementById('pesan').innerText='Bonus 50,000 masuk! 🪙'}
-function pilih(g){document.getElementById('pesan').innerText=g+' lagi dibikin, tahap berikutnya 🔥'}
-tampil();
+let akun=JSON.parse(localStorage.akun||'{}'),saya=null;
+function simpan(){localStorage.akun=JSON.stringify(akun)}
+function daftar(){let u=user.value.trim(),p=pass.value;
+if(u.length<3||p.length<4)return err.innerText='Username min 3, password min 4 huruf';
+if(akun[u])return err.innerText='Username sudah dipakai, login aja';
+akun[u]={p:p,chip:100000};simpan();masuk(u)}
+function login(){let u=user.value.trim();
+if(!akun[u])return err.innerText='Akun belum ada, daftar dulu bro';
+if(akun[u].p!=pass.value)return err.innerText='Password salah';
+masuk(u)}
+function masuk(u){saya=u;auth.style.display='none';lobi.style.display='block';nama.innerText=u;tampil()}
+function tampil(){saldo.innerText=akun[saya].chip.toLocaleString();simpan()}
+function ambil(){akun[saya].chip+=50000;tampil();pesan.innerText='Bonus 50,000 masuk! 🪙'}
+function pilih(g){pesan.innerText=g+' lagi dibikin, tahap berikutnya 🔥'}
+function logout(){location.reload()}
 </script></body></html>
