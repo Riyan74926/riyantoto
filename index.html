@@ -48,4 +48,35 @@ footer{text-align:center;color:#94a3b8;padding:25px;font-size:13px}
 
 <h3>Game Populer</h3>
 <div class="game">
-<div class="card" onclick="bukaGame('
+<div class="card" onclick="bukaGame('🍭 Sweet Bonanza')">🍭<span>Sweet Bonanza</span></div>
+<div class="card" onclick="bukaGame('⚡ Gates of Olympus')">⚡<span>Gates of Olympus</span></div>
+<div class="card" onclick="bukaGame('🀄 Mahjong Ways')">🀄<span>Mahjong Ways</span></div>
+<div class="card" onclick="bukaGame('🐯 Fortune Tiger')">🐯<span>Fortune Tiger</span></div>
+<div class="card" onclick="bukaGame('⭐ Starlight Princess')">⭐<span>Starlight Princess</span></div>
+<div class="card" onclick="bukaGame('🍬 Sugar Rush')">🍬<span>Sugar Rush</span></div>
+</div></div>
+<footer>RIYANTOTO © 2026 - Demo</footer>
+<script>
+let saldo=100000;
+function masuk(){
+document.getElementById('nama').innerText=document.getElementById('user').value||'Member';
+document.getElementById('login').style.display='none';
+document.getElementById('dashboard').style.display='block';
+}
+function bukaGame(nama){
+document.getElementById('judulGame').innerText=nama;
+document.getElementById('hasil').innerText='Game dibuka, pencet SPIN bro';
+document.getElementById('mesin').scrollIntoView({behavior:'smooth'});
+}
+function spin(){
+if(saldo<1000){alert('Saldo habis bro');return}
+saldo-=1000;
+let g=['🍒','🍋','⭐','💎','7️⃣','🍇'];
+let a=g[Math.floor(Math.random()*6)],b=g[Math.floor(Math.random()*6)],c=g[Math.floor(Math.random()*6)];
+document.getElementById('reel').innerText=a+' '+b+' '+c;
+if(a==b&&b==c){saldo+=50000;document.getElementById('hasil').innerText='JACKPOT! +Rp50.000 🎉'}
+else if(a==b||b==c||a==c){saldo+=5000;document.getElementById('hasil').innerText='Menang +Rp5.000'}
+else{document.getElementById('hasil').innerText='Belum beruntung bro'}
+document.getElementById('saldo').innerText='Rp'+saldo.toLocaleString('id-ID');
+}
+</script></body></html>
