@@ -1,38 +1,40 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gates of Olympus</title>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>DewoSlot</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;height:100vh;overflow:hidden;color:#fff;background:linear-gradient(#38bdf8,#bae6fd 35%,#fef3c7 70%,#f59e0b)}
-#judul{text-align:center;padding:8px;font-size:26px;font-weight:900;font-style:italic;color:#fff;text-shadow:2px 2px #b45309,-1px -1px #0369a1}
-#zeus{text-align:center;font-size:44px;line-height:1}
-#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px;padding:8px;background:#ffffff55;border:4px solid #facc15;border-radius:16px;box-shadow:0 0 25px #facc15}
-.tile{height:11.5vh;background:#ffffff88;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:38px;animation:jatuh .35s}
-@keyframes jatuh{from{transform:translateY(-60px);opacity:0}}
-.win{outline:4px solid #22ff88;background:#fef08a}
-#bar{text-align:center;background:#000000aa;color:#fde047;font-weight:bold;padding:8px;margin:6px;border-radius:10px}
-#info{display:flex;gap:8px;padding:4px 8px}#info div{flex:1;background:#000000aa;border:1px solid #facc15;border-radius:25px;text-align:center;padding:10px;font-weight:bold}
-#ctrl{display:flex;justify-content:space-around;align-items:center;padding-top:6px}
-button{width:56px;height:56px;border-radius:50%;border:2px solid #facc15;background:#1e3a8a;color:#fff;font-size:26px}
-#spin{width:92px;height:92px;background:radial-gradient(circle at 35% 30%,#fde047,#d97706 70%);color:#111;font-size:50px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#fff;min-height:100vh;background:radial-gradient(circle at 50% 0,#7c2d12,#1c0a00 55%,#000);padding-bottom:78px}
+#atas{display:flex;align-items:center;gap:10px;padding:12px;background:#0009;border-bottom:2px solid #facc15}
+#ava{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde047,#b45309);display:flex;align-items:center;justify-content:center;font-size:32px;border:3px solid #facc15}
+#nama{font-weight:900;font-size:19px}#level{color:#fbbf24;font-size:13px}
+#chip{margin-left:auto;background:#000;border:2px solid #facc15;border-radius:25px;padding:9px 14px;color:#fde047;font-weight:900}
+#banner{margin:14px;padding:20px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#dc2626,#f59e0b,#facc15);box-shadow:0 0 28px #f59e0b88}
+#banner h1{margin:0;font-size:38px;font-style:italic;text-shadow:3px 3px #7f1d1d}
+#banner p{margin:5px 0 0;font-weight:bold}
+#bonus{display:block;margin:0 14px;width:calc(100% - 28px);padding:14px;border:0;border-radius:16px;background:linear-gradient(#22c55e,#15803d);color:#fff;font-size:18px;font-weight:900;box-shadow:0 5px #14532d}
+h2{margin:18px 14px 8px;color:#fde047}
+#game{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.card{border-radius:20px;padding:18px 10px;text-align:center;border:2px solid #facc1588;box-shadow:0 6px 14px #000}
+.card .ikon{font-size:56px}.card b{display:block;font-size:20px;margin-top:6px}.card span{font-size:13px;opacity:.9}
+.g1{background:linear-gradient(160deg,#166534,#052e16)}.g2{background:linear-gradient(160deg,#7e22ce,#2e1065)}
+.g3{background:linear-gradient(160deg,#b91c1c,#450a0a)}.g4{background:linear-gradient(160deg,#0369a1,#082f49)}
+#pesan{text-align:center;color:#fde047;font-weight:bold;padding:14px}
+#nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000e;border-top:2px solid #facc15}
+#nav div{flex:1;text-align:center;padding:10px 0;font-size:13px}#nav .on{color:#fde047}
 </style></head><body>
-<div id="judul">⚡ GATES OF OLYMPUS ⚡</div><div id="zeus">🧙‍♂️</div>
-<div id="grid"></div><div id="bar">8 SIMBOL SAMA = MENANG</div>
-<div id="info"><div id="saldo">100,000</div><div id="bet">1,000</div></div>
-<div id="ctrl"><button>⚡</button><button onclick="ubah(-1)">−</button><button id="spin" onclick="spin()">↻</button><button onclick="ubah(1)">+</button><button>▶</button></div>
+<div id="atas"><div id="ava">😎</div><div><div id="nama">Dewo</div><div id="level">⭐ Level 1</div></div><div id="chip">🪙 <span id="saldo">100,000</span></div></div>
+<div id="banner"><h1>DewoSlot</h1><p>🎁 Bonus Login Setiap Hari 🎁</p></div>
+<button id="bonus" onclick="ambil()">🎁 AMBIL BONUS 50,000</button>
+<h2>🎮 PILIH GAME</h2>
+<div id="game">
+<div class="card g1" onclick="pilih('Gaple')"><div class="ikon">🁢</div><b>GAPLE</b><span>Mabar 4 Pemain</span></div>
+<div class="card g2" onclick="pilih('Domino QQ')"><div class="ikon">🁣</div><b>DOMINO QQ</b><span>Meja 6 Pemain</span></div>
+<div class="card g3" onclick="pilih('Texas Poker')"><div class="ikon">🂡</div><b>TEXAS POKER</b><span>Meja 9 Pemain</span></div>
+<div class="card g4" onclick="pilih('Gates of Olympus')"><div class="ikon">⚡</div><b>OLYMPUS</b><span>Slot Zeus</span></div>
+</div>
+<div id="pesan">Pilih game buat mulai main</div>
+<div id="nav"><div class="on">🏠<br>Lobi</div><div>🏆<br>Ranking</div><div>🎁<br>Hadiah</div><div>👤<br>Profil</div></div>
 <script>
-let s=['👑','⏳','💍','🏆','🔴','🟣','🟡','🟢','🔵'];
-let bayar=[50,25,15,12,10,8,5,4,2];
-let saldo=100000,bet=1000,g=document.getElementById('grid'),isi=[];
-function acak(){return Math.floor(Math.random()*9)}
-function gambar(){g.innerHTML='';isi.forEach(i=>{let d=document.createElement('div');d.className='tile';d.innerText=s[i];g.appendChild(d)})}
-function buat(){isi=Array.from({length:30},acak);gambar()}
-function ubah(x){bet=Math.max(200,bet+x*200);document.getElementById('bet').innerText=bet.toLocaleString()}
-function tampil(){document.getElementById('saldo').innerText=saldo.toLocaleString()}
-function spin(){saldo-=bet;tampil();let n=0,iv=setInterval(()=>{buat();if(++n>8){clearInterval(iv);cek(0)}},70)}
-function cek(total){let h={};isi.forEach(i=>h[i]=(h[i]||0)+1);
-let m=Object.keys(h).filter(i=>h[i]>=8);
-if(!m.length){if(total){saldo+=total;document.getElementById('bar').innerText='WIN '+total.toLocaleString()}tampil();return}
-m.forEach(i=>total+=bet*bayar[i]/10);
-[...g.children].forEach((e,j)=>{if(m.includes(''+isi[j]))e.classList.add('win')});
-document.getElementById('bar').innerText='MENANG... '+total.toLocaleString();
-setTimeout(()=>{isi=isi.map(i=>m.includes(''+i)?acak():i);gambar();cek(total)},800)}
-buat();
+let saldo=localStorage.dewo?+localStorage.dewo:100000;
+function tampil(){document.getElementById('saldo').innerText=saldo.toLocaleString();localStorage.dewo=saldo}
+function ambil(){saldo+=50000;tampil();document.getElementById('pesan').innerText='Bonus 50,000 masuk! 🪙'}
+function pilih(g){document.getElementById('pesan').innerText=g+' lagi dibikin, tahap berikutnya 🔥'}
+tampil();
 </script></body></html>
