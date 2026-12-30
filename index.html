@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="id"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RIYANTOTO</title>
+<title>DEWOSLOTDEMO</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0b1020;color:#fff}
-header{background:#111827;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+header{background:#111827;padding:15px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:9}
 .logo{color:#facc15;font-size:24px;font-weight:bold}
 .box{background:#1e293b;margin:20px auto;padding:25px;border-radius:16px;width:90%;max-width:420px;text-align:center}
 input,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:9px;font-size:16px}
-button{background:#facc15;font-weight:bold;cursor:pointer}
+button{background:#facc15;font-weight:bold}
 .daftar{background:#334155;color:#fff}
 #dashboard{display:none;padding:15px;max-width:600px;margin:auto}
 .saldo{background:linear-gradient(135deg,#b45309,#facc15);color:#111;padding:18px;border-radius:14px;font-weight:bold}
 .menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:15px 0}
 .menu div{background:#1e293b;padding:15px 5px;border-radius:12px;text-align:center;font-size:14px}
 .slot{background:#1e293b;padding:20px;border-radius:16px;text-align:center}
-.reel{font-size:55px;background:#0f172a;margin:15px 0;padding:20px;border-radius:12px;letter-spacing:10px}
+.reel{font-size:50px;background:#0f172a;margin:15px 0;padding:20px;border-radius:12px;letter-spacing:8px}
 .game{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.card{background:#1e293b;padding:25px 10px;border-radius:14px;text-align:center;font-size:35px}
+.card{background:#1e293b;padding:25px 10px;border-radius:14px;text-align:center;font-size:35px;cursor:pointer}
+.card:active{background:#334155}
 .card span{display:block;font-size:15px;margin-top:8px}
 footer{text-align:center;color:#94a3b8;padding:25px;font-size:13px}
 </style></head><body>
@@ -37,43 +38,14 @@ footer{text-align:center;color:#94a3b8;padding:25px;font-size:13px}
 <div class="saldo">SALDO DEMO<br><span style="font-size:28px" id="saldo">Rp100.000</span></div>
 <div class="menu"><div>💰<br>Deposit</div><div>🏧<br>Withdraw</div><div>🎁<br>Bonus</div></div>
 
-<div class="slot">
-<h3>🎰 SLOT DEMO</h3>
+<div class="slot" id="mesin">
+<h3 id="judulGame">🎰 SLOT DEMO</h3>
 <div class="reel" id="reel">🍒 🍋 ⭐</div>
 <p>Taruhan Rp1.000 / spin</p>
 <button onclick="spin()">SPIN</button>
-<p id="hasil"></p>
+<p id="hasil">Pilih game di bawah bro</p>
 </div>
 
 <h3>Game Populer</h3>
 <div class="game">
-<div class="card">🍭<span>Sweet Bonanza</span></div>
-<div class="card">⚡<span>Gates of Olympus</span></div>
-<div class="card">🀄<span>Mahjong Ways</span></div>
-<div class="card">🐯<span>Fortune Tiger</span></div>
-</div>
-</div>
-<footer>RIYANTOTO © 2026 - Demo</footer>
-
-<script>
-let saldo=100000;
-function masuk(){
-let u=document.getElementById('user').value||'Member';
-document.getElementById('nama').innerText=u;
-document.getElementById('login').style.display='none';
-document.getElementById('dashboard').style.display='block';
-}
-function spin(){
-if(saldo<1000){alert('Saldo habis bro');return}
-saldo-=1000;
-let g=['🍒','🍋','⭐','💎','7️⃣','🍇'];
-let a=g[Math.floor(Math.random()*g.length)];
-let b=g[Math.floor(Math.random()*g.length)];
-let c=g[Math.floor(Math.random()*g.length)];
-document.getElementById('reel').innerText=a+' '+b+' '+c;
-if(a==b&&b==c){saldo+=50000;document.getElementById('hasil').innerText='JACKPOT! +Rp50.000 🎉'}
-else if(a==b||b==c||a==c){saldo+=5000;document.getElementById('hasil').innerText='Menang +Rp5.000'}
-else{document.getElementById('hasil').innerText='Belum beruntung bro'}
-document.getElementById('saldo').innerText='Rp'+saldo.toLocaleString('id-ID');
-}
-</script></body></html>
+<div class="card" onclick="bukaGame('
